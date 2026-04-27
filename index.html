@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gen Z Digital Store</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+}
+
+/* NAVBAR */
+.navbar {
+  background: linear-gradient(90deg,#0055ff,#000000);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+  padding: 20px;
+}
+
+/* PRODUK */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.price {
+  color: #000000;
+  font-weight: bold;
+}
+
+button {
+  background: #000000;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #000000;
+}
+
+/* CART */
+.cart {
+  position: fixed;
+  right: 20px;
+  top: 80px;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  width: 250px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.cart h3 {
+  margin-top: 0;
+}
+
+/* NAV PAGE */
+.pages {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.pages button {
+  margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+🔥 Gen Z Digital Store 🔥
+</div>
+
+<div class="container">
+
+<!-- PRODUK -->
+<div id="page1" class="products">
+
+<div class="card">
+<img src="https://picsum.photos/300?1">
+<h3>Ebook Bisnis</h3>
+<p class="price">Rp 50.000</p>
+<button onclick="addCart('Ebook Bisnis',50000)">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?2">
+<h3>Template Canva</h3>
+<p class="price">Rp 25.000</p>
+<button onclick="addCart('Template Canva',25000)">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?3">
+<h3>Preset Lightroom</h3>
+<p class="price">Rp 30.000</p>
+<button onclick="addCart('Preset Lightroom',30000)">Beli</button>
+</div>
+
+</div>
+
+<!-- HALAMAN 2 -->
+<div id="page2" class="products" style="display:none">
+
+<div class="card">
+<img src="https://picsum.photos/300?4">
+<h3>Website Template</h3>
+<p class="price">Rp 100.000</p>
+<button onclick="addCart('Website Template',100000)">Beli</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?5">
+<h3>Font Premium</h3>
+<p class="price">Rp 20.000</p>
+<button onclick="addCart('Font Premium',20000)">Beli</button>
+</div>
+
+</div>
+
+<!-- PAGINATION -->
+<div class="pages">
+<button onclick="showPage(1)">1</button>
+<button onclick="showPage(2)">2</button>
+</div>
+
+</div>
+
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h3>Keranjang</h3>
+<ul id="cart-list"></ul>
+<p><b>Total: Rp <span id="total">0</span></b></p>
+<button onclick="checkout()">Checkout</button>
+</div>
+<script>
+let cart = [];
+let total = 0;
+
+function addCart(name, price){
+  cart.push({name, price});
+  total += price;
+  renderCart();
+}
+
+function renderCart(){
+  let list = document.getElementById("cart-list");
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item.name + " - Rp " + item.price;
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").innerText = total;
+}
+
+function checkout(){
+  alert("Terima kasih sudah belanja! Total: Rp " + total);
+}
+
+function showPage(page){
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "none";
+
+  document.getElementById("page"+page).style.display = "grid";
+}
+</script>
+
+</body>
+</html>
